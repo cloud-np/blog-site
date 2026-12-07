@@ -4,6 +4,7 @@ import sitemap from "@astrojs/sitemap";
 import astroExpressiveCode from 'astro-expressive-code';
 import { getExpressiveCodeConfig } from "./src/config/astro-expressive-code.config.js";
 import mdx from "@astrojs/mdx";
+import { unified } from '@astrojs/markdown-remark';
 import icon from "astro-icon";
 import svelte from '@astrojs/svelte';
 import remarkMath from 'remark-math';
@@ -15,6 +16,11 @@ import playformCompress from '@playform/compress';
 
 export default defineConfig({
 	site: settings.url,
+	// Keep the Astro 6 rendering behaviour (Astro 7 changed both defaults).
+	compressHTML: true,
+	markdown: {
+		processor: unified(),
+	},
 	fonts: [
 		{
 			provider: fontProviders.local(),

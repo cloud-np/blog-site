@@ -1,6 +1,9 @@
-ARG NODE_VERSION=24.9.0
+ARG NODE_VERSION=24.23.0
 
 FROM node:${NODE_VERSION}-alpine AS base
+
+# Pick up Alpine security fixes published after the image was built
+RUN apk upgrade --no-cache
 
 # Install pnpm
 ENV PNPM_HOME="/pnpm"
@@ -36,6 +39,12 @@ WORKDIR /app
 ENV NODE_ENV=production
 ENV PROD=true
 ENV ASTRO_TELEMETRY_DISABLED=1
+
+# The runtime only needs `node`; drop the bundled package managers and their
+# vulnerable dependencies.
+RUN rm -rf /usr/local/lib/node_modules /opt/yarn* /pnpm \
+    /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack \
+    /usr/local/bin/pnpm /usr/local/bin/pnpx /usr/local/bin/yarn /usr/local/bin/yarnpkg
 
 RUN addgroup --system --gid 1001 nodejs
 RUN adduser --system --uid 1001 astro

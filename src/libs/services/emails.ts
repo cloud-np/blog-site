@@ -1,4 +1,4 @@
-import nodemailer from "nodemailer";
+import nodemailer, { type Transporter } from "nodemailer";
 
 export interface SendEmail {
 	email: string;
@@ -8,7 +8,7 @@ export interface SendEmail {
 }
 
 export class EmailService {
-	transporter: nodemailer.Transporter;
+	transporter: Transporter;
 	fromEmail = import.meta.env.GMAIL_USER;
 
 	constructor() {
